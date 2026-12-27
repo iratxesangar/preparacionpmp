@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Tests PMP</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Práctica para el examen PMP con preguntas originales, casos y registro diario">
+<meta name="theme-color" content="#0b5d63">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Tests PMP">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/192.png">
+<link rel="apple-touch-icon" href="iconos/180.png">
+<style>
+@font-face{font-family:Inter;src:url(fuentes/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Libre Caslon Text";src:url(fuentes/caslon.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eaf0f0);--mut:light-dark(#566064,#9fb0b3);--rule:light-dark(#d5dadb,#2b393c);--teal:light-dark(#0b5d63,#0f6b72);--link:light-dark(#0b5d63,#6fc7cd);--soft:light-dark(#edf4f4,#152225);--ok:light-dark(#1c6b3a,#7fd19b);--okb:light-dark(#e5f3ea,#12301f);--ko:light-dark(#a3271c,#ff9d92);--kob:light-dark(#fbe9e7,#3a1a17);--gold:light-dark(#8a5a00,#f0c45c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,.big{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:34px}h2{font-size:23px;margin:30px 0 10px}h3{font-size:16px;margin:0}p{margin:0 0 12px}
+#app{min-height:100%;display:flex;flex-direction:column}
+.w{width:100%;max-width:680px;margin:0 auto;padding:0 18px}
+main{flex:1;padding-bottom:28px}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none;padding:0 14px;border-radius:6px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.b{background:var(--teal);color:#fff;font-weight:600;width:100%;min-height:52px}
+.b2{border:1.5px solid var(--link);color:var(--link);font-weight:600}
+.lk{color:var(--link);font-weight:600;padding:0}
+.hero{background:var(--teal);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 26px}
+.hero .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.hero .big{font-size:104px;line-height:.95;margin-top:18px}
+.hero .b{background:#fff;color:#0b5d63}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:16px 0}
+.dots i{height:8px;background:#ffffff40;border-radius:2px}.dots i.on{background:#fff}
+.sm{font-size:14px}.mut{color:var(--mut)}
+.li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;width:100%;text-align:left;padding:14px 0;border-radius:0;border-top:1px solid var(--rule)}
+.li b{font-weight:600}.li span{color:var(--mut);font-size:14px;grid-column:1}.li em{grid-row:1/3;grid-column:2;font-style:normal;color:var(--link);font-weight:600;font-size:14px;text-align:right}
+nav{position:sticky;bottom:0;padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--rule)}
+nav .w{display:grid;grid-template-columns:repeat(4,1fr)}nav button{padding:0 4px}nav button{min-height:54px;color:var(--mut);font-weight:500;border-radius:0}nav [aria-current]{color:var(--link);font-weight:700;box-shadow:inset 0 3px var(--link)}
+.bar{position:sticky;top:0;padding-top:env(safe-area-inset-top);z-index:2;background:var(--teal);color:#fff}
+.bar .w{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:8px}
+.bar button{color:#fff}.time{font-variant-numeric:tabular-nums;font-weight:700;font-size:19px}.time.bad{background:#fff;color:#a3271c;border-radius:4px;padding:0 7px}
+.prog{height:4px;background:var(--rule)}.prog i{display:block;height:100%;background:var(--link)}
+.q{font-size:18px;line-height:1.48;margin:18px 0 16px;font-weight:500}
+.op{display:grid;grid-template-columns:30px 1fr;gap:12px;width:100%;text-align:left;border:1.5px solid var(--rule);padding:13px 12px;margin-bottom:10px;align-items:start}
+.op i{font-style:normal;font-weight:700;width:28px;height:28px;line-height:26px;text-align:center;border:1.5px solid var(--mut);border-radius:50%;font-size:14px}.op.mu i{border-radius:5px}
+.op[aria-pressed=true]{border-color:var(--link);background:var(--soft)}.op[aria-pressed=true] i{background:var(--teal);color:#fff;border-color:var(--teal)}
+.case{background:var(--soft);padding:14px 16px;margin:16px 0;border-radius:6px}.case summary{font-weight:600;cursor:pointer;min-height:28px}.case p{margin:10px 0 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:14px;color:var(--mut);font-weight:600}td{font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto;margin:14px 0;overflow:visible}svg text{font:13px Inter,sans-serif;fill:var(--mut)}
+.pt{cursor:pointer}.pt:focus-visible{outline:none}.pt:focus-visible .v{stroke:var(--gold);stroke-width:4}
+.mx{display:grid;grid-template-columns:62px repeat(5,1fr);gap:4px;font-size:13px;margin:14px 0;align-items:center;text-align:center;line-height:1.15}.mx button{padding:0;border:1.5px solid var(--rule);background:var(--soft);min-height:46px}.mx .s{background:var(--teal);border-color:var(--teal)}.mx .g{outline:3px solid var(--ok);outline-offset:-3px}
+.ma{margin-bottom:14px}.ma label{display:block;font-weight:500;margin-bottom:5px}select,textarea,input[type=date]{font:inherit;color:inherit;width:100%;min-height:46px;font-size:16px;background:var(--bg);border:1.5px solid var(--mut);border-radius:6px;padding:9px 10px}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.row>*{flex:1 1 130px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin:14px 0}.map button{padding:0;border:1.5px solid var(--rule)}.map .a{background:var(--soft);border-color:var(--link)}.map .f{box-shadow:inset 0 -5px var(--gold)}.map .n{font-weight:700;outline:2px solid var(--ink)}
+.r{border-radius:6px;padding:11px 13px;margin-bottom:8px;border:1px solid var(--rule)}.r.g{background:var(--okb);border-color:var(--ok)}.r.k{background:var(--kob);border-color:var(--ko)}.r p{margin:5px 0 0;font-size:15px}.tag{font-size:14px;font-weight:600}.g .tag{color:var(--ok)}.k .tag{color:var(--ko)}
+.reg{background:var(--soft);padding:14px 16px;border-radius:6px;margin:14px 0}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.score .big{font-size:52px}
+.tres{grid-template-columns:repeat(3,1fr)}.tres .big{font-size:42px}
+.ar{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:12px 0;border-top:1px solid var(--rule)}.ar b{font-weight:600}.ar em{font-style:normal;font-weight:600;font-size:14px;color:var(--ko)}.ar span{grid-column:1/3;font-size:14px;color:var(--mut)}
+.hb{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:12px 0;font-size:15px}.hb i{grid-column:1/3;height:9px;background:var(--rule);border-radius:2px;overflow:hidden}.hb i u{display:block;height:100%;background:var(--link)}
+.sw{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--link);border-radius:6px;overflow:hidden;margin:8px 0 18px}.sw button{border-radius:0;font-size:15px;padding:0 6px}.sw [aria-pressed=true]{background:var(--teal);color:#fff;font-weight:600}
+.note{border-top:1px solid var(--rule);padding-top:14px;margin-top:26px;font-size:14px;color:var(--mut)}
+dialog{border:0;border-radius:10px;padding:22px;max-width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
+.warn{color:var(--gold);font-weight:600}
+</style></head><body>
+<div id="app"><main class="w"><h1 style="margin-top:40px">Tests PMP</h1><p class="mut" id="ld">Cargando preguntas…</p></main></div>
+<dialog id="dlg"></dialog>
+<script src="calculo.js"></script>
+<script src="app.js"></script>
+</body></html>
