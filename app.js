@@ -311,7 +311,7 @@ addEventListener('visibilitychange', () => { if (document.hidden && CUR && view 
 
 /* ---------- arranque ---------- */
 async function start(h) {
-  try { const [b1, b2, c1, c2] = await Promise.all(['banco-1.json', 'banco-2.json', 'casos.json', 'casos-2.json'].map(f => fetch(f).then(r => { if (!r.ok) throw 0; return r.json() }))); const b = [...b1, ...b2], c = [...c1, ...c2]; BANCO = b; for (const q of b) BQ[q.id] = q; for (const x of c) CASOS[x.id] = x }
+  try { const [b1, b2, b3, c1, c2, c3] = await Promise.all(['banco-1.json', 'banco-2.json', 'banco-3.json', 'casos.json', 'casos-2.json', 'casos-3.json'].map(f => fetch(f).then(r => { if (!r.ok) throw 0; return r.json() }))); const b = [...b1, ...b2, ...b3], c = [...c1, ...c2, ...c3]; BANCO = b; for (const q of b) BQ[q.id] = q; for (const x of c) CASOS[x.id] = x }
   catch { $('#ld').textContent = 'No se han podido cargar las preguntas. Comprueba la conexión y vuelve a abrir la app.'; return }
   SES = LS.get('pmp-ses', {}); const c = LS.get('pmp-cur', null); CUR = c && !c.vacio ? c : null;
   if (h?.view && V[h.view]) { view = h.view; arg = h.arg } if (view === 'test' && !CUR) view = 'inicio';
